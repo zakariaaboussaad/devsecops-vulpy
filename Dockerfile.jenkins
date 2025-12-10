@@ -1,0 +1,40 @@
+FROM jenkins/jenkins:lts
+
+USER root
+
+# ------------------------------------------------------------
+# Installation du Docker CLI
+# ------------------------------------------------------------
+RUN apt-get update && \
+    apt-get install -y apt-transport-https ca-certificates curl gnupg lsb-release && \
+    curl -fsSL https://download.docker.com/linux/debian/gpg \
+        | gpg --dearmor -o /usr/share/keyrings/docker-archive-keyring.gpg && \
+    echo "deb [arch=amd64 signed-by=/usr/share/keyrings/docker-archive-keyring.gpg] \
+        https://download.docker.com/linux/debian bullseye stable" \
+        | tee /etc/apt/sources.list.d/docker.list > /dev/null && \
+    apt-get update && \
+    apt-get install -y docker-ce-cli && \
+    apt-get clean && rm -rf /var/lib/apt/lists/*
+
+# ------------------------------------------------------------
+# Installation Python + Bandit (propre via apt)
+# ------------------------------------------------------------
+RUN apt-get update && \
+    apt-get install -y python3 python3-pip python3-venv bandit && \
+    apt-get clean && rm -rf /var/lib/apt/lists/*
+
+# ------------------------------------------------------------
+# Installation de Trivy
+# ------------------------------------------------------------
+RUN curl -sfL https://raw.githubusercontent.com/aquasecurity/trivy/main/contrib/install.sh \
+    | sh -s -- -b /usr/local/bin v0.48.0
+
+# ------------------------------------------------------------
+# Vérification des installations
+# ------------------------------------------------------------
+RUN docker --version && \
+    python3 --version && \
+    bandit --version && \
+    trivy --version
+
+USER jenkins

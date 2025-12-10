@@ -1,0 +1,36 @@
+FROM python:3.11-slim
+
+# Définir le répertoire de travail
+WORKDIR /app
+
+# Mettre à jour les paquets système et installer libsqlite3-0 corrigé
+RUN apt-get update && \
+    apt-get install -y --no-install-recommends libsqlite3-0 && \
+    apt-get clean && rm -rf /var/lib/apt/lists/*
+
+# Copier le fichier des dépendances
+COPY requirements.txt ./
+
+# Mettre à jour pip à la version sécurisée 25.3
+RUN python3 -m pip install --upgrade pip==25.3
+
+# Installer les dépendances Python
+RUN python3 -m pip install --no-cache-dir -r requirements.txt
+
+# Copier le code source
+COPY . .
+
+# Create a non-root user
+RUN useradd -ms /bin/bash appuser
+# Switch to non-root user
+USER appuser
+
+# Initialiser la base de données
+WORKDIR /app/good
+RUN python db_init.py || true
+
+# Exposer le port
+EXPOSE 5000
+
+# Lancer l'application
+CMD ["python", "vulpy.py"]
