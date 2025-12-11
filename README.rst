@@ -35,68 +35,81 @@ Installation
 
    cd vulpy
 
-   pip3 install --user -r requirements.txt
+   Vulpy - TP3 : Laboratoire de sécurité Web
+   =========================================
 
+   But du dépôt
+   -----------
 
-Features
---------
+   Vulpy est une application web pédagogique (Python / Flask / SQLite) fournie pour le TP3.
+   Elle contient deux versions : une version **"bad"** (avec vulnérabilités) et une version **"good"** (avec meilleures pratiques).
 
-- Login/Logout
-- Read posts from other users
-- Publish posts
-- Multi-Factor Authentication (MFA)
-- API for read and write posts
-- Content Security Policy
-- SSL/TLS Server
+   Objectif du TP
+   --------------
 
+   - Comprendre et reproduire des vulnérabilités web courantes (XSS, SQLi, CSRF, etc.).
+   - Apprendre à corriger ces problèmes et comparer les deux versions.
 
-Vulnerabilities
----------------
+   Contenu principal
+   -----------------
 
-Some of the vulnerabilities present on the "BAD" version:
+   - Dossiers `bad/` et `good/` : code des deux versions.
+   - `utils/` : outils d'assistance (génération de clés, chiffrement, etc.).
+   - `reports/` : rapports d'analyse (bandit, trivy, etc.).
 
-- Cross-Site Scripting (XSS)
-- SQL Injection
-- Cross Site Request Forgery (CSRF)
-- Session Impersonation
-- Insecure Deserialization
-- Authentication Bruteforce
-- Authentication Bypass
+   Installation rapide
+   -------------------
 
-**Note:** The "GOOD" version (not finished yet) is supposed to don't have vulnerabilities, but I'm a human being, so...
+   Prérequis : Python 3 et `pip`.
 
+   Commandes minimales :
 
-Database Initialization
------------------------
+   .. code-block:: bash
 
-Both, "BAD" and "GOOD" versions, requires an initialization of the database.
+      git clone https://github.com/fportantier/vulpy
+      cd vulpy
+      pip3 install --user -r requirements.txt
 
-This is done with the script "db_init.py" inside each of the directories (bad, and good).
+   Initialiser la base de données (exemple pour la version `bad`) :
 
-Each version has their own sqlite files for the users and posts.
+   .. code-block:: bash
 
-The execution of the script is, for example:
+      cd bad
+      ./db_init.py
 
-::
+   Lancement de l'application (exemple) :
 
-   cd bad
-   ./db_init.py
+   .. code-block:: bash
 
+      python3 bad/vulpy.py
 
-Default Credentials
--------------------
+   Accès
+   -----
 
-After database initialization, three users are created:
+   Identifiants par défaut créés lors de l'initialisation :
 
-::
+   ```
+   Username  Password
+   --------  ---------
+   admin     SuperSecret
+   elliot    123123123
+   tim       12345678
+   ```
 
-   Username    Password
-   --------    -----------
-   admin       SuperSecret
-   elliot      123123123
-   tim         12345678
+   Notes supplémentaires
+   --------------------
 
+   - Les rapports d'analyse et corrections sont dans `reports/`.
+   - Le dépôt est livré sous licence MIT.
 
-You can login with any user, the application doesn't have a permissions system, so, the three have the same permissions.
+   Contact et ressources
+   ---------------------
+
+   Pour plus d'informations, consultez les fichiers dans `good/` et `bad/` ou le PDF du TP fourni.
+
+   Licence
+   -------
+
+   MIT
 
 

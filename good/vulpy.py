@@ -23,18 +23,24 @@ app.register_blueprint(mod_mfa, url_prefix='/mfa')
 app.register_blueprint(mod_csp, url_prefix='/csp')
 app.register_blueprint(mod_api, url_prefix='/api')
 
-csp_file = Path('csp.txt')
-csp = ''
+csp_file = Path(__file__).parent / 'csp.txt'
+# A safe default CSP to apply when no csp.txt is provided
+DEFAULT_CSP = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'"
 
+# Load CSP from file if present, otherwise use the default
+csp = DEFAULT_CSP
 if csp_file.is_file():
+    csp = ''
     with csp_file.open() as f:
-        for line in f.readlines():
+        for line in f:
             if line.startswith('#'):
                 continue
-            line = line.replace('\n', '')
+            line = line.strip()
             if line:
+                if csp:
+                    csp += ' '
                 csp += line
-        print('CSP:', csp)
+    print('CSP:', csp)
 
 @app.route('/')
 def do_home():
@@ -46,9 +52,8 @@ def before_request():
 
 @app.after_request
 def add_csp_headers(response):
-    if csp:
-        response.headers['Content-Security-Policy'] = csp
+    response.headers['Content-Security-Policy'] = csp
     return response
 
-app.run(debug=False, host='127.0.1.1', port=5001, extra_files='csp.txt')
+app.run(debug=False, host='0.0.0.0', port=5001, extra_files='csp.txt')
 

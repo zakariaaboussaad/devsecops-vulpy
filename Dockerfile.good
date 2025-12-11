@@ -30,7 +30,7 @@ WORKDIR /app/good
 RUN python db_init.py || true
 
 # Exposer le port
-EXPOSE 5000
+EXPOSE 5001
 
 # Lancer l'application
 CMD ["python", "vulpy.py"]
